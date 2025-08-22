@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magic - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Magic Cards</div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Início</a></li>
+      <li>
+        <a href="#">Cartas ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Mais Valiosas</a></li>
+          <li><a href="#">Coleções</a></li>
+          <li><a href="#">Todas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Eventos ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Campeonatos</a></li>
+          <li><a href="#">Workshops</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO TEXT -->
+  <header class="hero-section">
+    <h1 class="animate-glow">O universo mágico em suas mãos</h1>
+    <p class="animate-fadeIn">Descubra cartas raras, participe de eventos e explore o melhor do Magic: The Gathering</p>
+  </header>
+
+  <!-- PROMO CAROUSEL -->
+  <section class="carousel" id="promoCarousel">
+    <div class="slides">
+      <div class="slide active" style="background-image: url('https://source.unsplash.com/800x400/?magic,wizard');">
+        <div class="caption">🔥 Promoção: 20% OFF nas cartas lendárias</div>
+      </div>
+      <div class="slide" style="background-image: url('https://source.unsplash.com/800x400/?cards,magic');">
+        <div class="caption">⚡ Torneio Online - Inscreva-se até sexta!</div>
+      </div>
+      <div class="slide" style="background-image: url('https://source.unsplash.com/800x400/?fantasy,dragon');">
+        <div class="caption">💎 Nova coleção: Dragões Eternos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS DE CARTAS -->
+  <section class="card-gallery">
+    <h2 class="animate-slideUp">Cartas em destaque</h2>
+    <div class="cards">
+      <div class="magic-card">
+        <img src="https://cards.scryfall.io/normal/front/8/5/85d4e54c.jpg?1561758510" alt="Black Lotus">
+        <p>Black Lotus</p>
+      </div>
+      <div class="magic-card">
+        <img src="https://cards.scryfall.io/normal/front/3/f/3f2c5c11-37c3-4b03-9b87-d0b97c64f5f4.jpg?1593094712" alt="Time Walk">
+        <p>Time Walk</p>
+      </div>
+      <div class="magic-card">
+        <img src="https://cards.scryfall.io/normal/front/5/d/5d6aabf3-1d92-4db6-8cb2-5358e3cf12b1.jpg?1562923034" alt="Ancestral Recall">
+        <p>Ancestral Recall</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentIndex = 0;
+
+setInterval(() => {
+  const slides = document.querySelector('.slides');
+  currentIndex = (currentIndex + 1) % 3;
+  slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+}, 4000);
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+  </script>
+</body>
+</html>
